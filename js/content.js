@@ -25,14 +25,14 @@ export const siteContent = {
 
   hero: {
     // ===== EDIT THIS: HERO TITLE & TAGLINE =====
-    title: "Nini Uppuluri",
+    title: "Nini\nUppuluri",
     tagline: "SINGER · SONGWRITER · POP ARTIST",
     // ===== EDIT THIS: HERO PROMO LINE =====
     // Shown under the tagline. Change the label and href when the featured
     // song changes. Leave the href as a placeholder to hide the line.
     promo: {
-      label: "Pre-save now!",
-      href: "https://distrokid.com/hyperfollow/niniuppuluri/receipts",
+      label: "Click Here to Listen!",
+      href: "https://open.spotify.com/track/5pTY0qsWGGqnAz2skkk8kQ?si=de257f8dedf14652",
     },
     // ===== EDIT THIS: NINI HERO IMAGE =====
     // Replace the placeholder below with the final image path, e.g. "/public/images/nini-hero.jpg"
@@ -90,10 +90,10 @@ export const siteContent = {
     showLessLabel: "Show less",
     viewAllHref: "https://open.spotify.com/artist/13XNrE7VNUoipQC30YNyHA",
     featured: {
-      title: "BELIEVE",
+      title: "Receipts",
       artist: "Nini Uppuluri",
       artwork: "public/images/nini-hero.jpg",
-      spotifyUrl: "https://open.spotify.com/track/5A0UBbieQXwtmkOyFzHhjv?si=0b4bbca4e44f44f6",
+      spotifyUrl: "https://open.spotify.com/track/5pTY0qsWGGqnAz2skkk8kQ?si=de257f8dedf14652",
     },
     tracks: [
       {
@@ -220,9 +220,9 @@ export const siteContent = {
     viewAllHref: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw/shorts",
     items: [
       "https://youtube.com/shorts/xzX-U25D-Yc?si=ox7LSPim9Tfbm6lG",
-      "https://youtube.com/shorts/66ibpAVJuJ0?si=tyQsWbwQ91g3muqy",
-      "https://youtube.com/shorts/A2aulTQO6E0?si=tQcN_KGrcTltcD9W",
-      "https://youtube.com/shorts/AASIGlSzbkQ?si=oS6r2yXVMNBfdvPE",
+      "https://youtube.com/shorts/ev0P5-u10RM",
+      "https://youtube.com/shorts/7ZU7VcbGy6M",
+      "https://youtube.com/shorts/ZwE50vypp1s",
     ],
   },
 

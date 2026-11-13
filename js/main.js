@@ -8,98 +8,10 @@
 import { siteContent, links } from "./content.js";
 import { initTheme } from "./theme.js";
 
-const CUTOUT_FONTS = [
-  '"Playfair Display", "Times New Roman", Times, serif',
-  '"Libre Baskerville", Georgia, serif',
-  '"Times New Roman", Times, serif',
-  'Georgia, "Times New Roman", serif',
-];
-
-const CUTOUT_INKS = [
-  { bg: "var(--black)", fg: "#fff", ring: "transparent", family: "ink" },
-  { bg: "var(--black)", fg: "#fff", ring: "transparent", family: "ink" },
-  { bg: "var(--black)", fg: "#fff", ring: "transparent", family: "ink" },
-  { bg: "#fff", fg: "var(--black)", ring: "var(--black)", family: "paper" },
-  { bg: "#fff", fg: "var(--black)", ring: "var(--black)", family: "paper" },
-  { bg: "var(--pink)", fg: "var(--black)", ring: "transparent", family: "blush" },
-  { bg: "var(--art-red)", fg: "#fff", ring: "transparent", family: "wine" },
-];
-
-function cutoutHash(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i += 1) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
-
-function cutoutRng(seed) {
-  let a = seed || 1;
-  return () => {
-    a = (Math.imul(a, 1664525) + 1013904223) >>> 0;
-    return a / 4294967296;
-  };
-}
-
-function cutoutPick(rng, list) {
-  return list[Math.floor(rng() * list.length)];
-}
-
-function renderCutoutTitle(el, text) {
+function renderStreetTitle(el, text) {
   if (!el) return;
-  const value = String(text || "").trim();
-  el.classList.add("cutout-title");
-  el.setAttribute("aria-label", value);
-
-  const nodes = [];
-  let i = 0;
-  let prevFamily = "";
-  let prevLower = false;
-  value.split(/\s+/).forEach((word, index, words) => {
-    const wordEl = document.createElement("span");
-    wordEl.className = "cutout-word";
-    wordEl.setAttribute("aria-hidden", "true");
-    Array.from(word).forEach((char, charIndex) => {
-      const rng = cutoutRng(cutoutHash(`${value}#${i}:${char}`));
-      let ink = cutoutPick(rng, CUTOUT_INKS);
-      if (ink.family === prevFamily) ink = cutoutPick(rng, CUTOUT_INKS);
-      if (ink.family === prevFamily) ink = cutoutPick(rng, CUTOUT_INKS);
-      prevFamily = ink.family;
-
-      let glyph = char;
-      let isLower = false;
-      if (/[a-z]/i.test(char)) {
-        isLower = charIndex > 0 && !prevLower && rng() < 0.14;
-        glyph = isLower ? char.toLowerCase() : char.toUpperCase();
-      }
-      prevLower = isLower;
-
-      const letter = document.createElement("span");
-      letter.className = "cutout-letter";
-      letter.textContent = glyph;
-      letter.style.setProperty("--cutout-font", cutoutPick(rng, CUTOUT_FONTS));
-      letter.style.setProperty("--cutout-weight", cutoutPick(rng, ["400", "400", "700", "900", "900"]));
-      letter.style.setProperty("--cutout-style", rng() < 0.32 ? "italic" : "normal");
-      letter.style.setProperty("--cutout-size", `${(0.72 + rng() * 0.58).toFixed(3)}em`);
-      letter.style.setProperty("--cutout-tilt", `${((rng() - 0.5) * 20).toFixed(2)}deg`);
-      letter.style.setProperty("--cutout-shift", `${((rng() - 0.5) * 0.38).toFixed(3)}em`);
-      letter.style.setProperty("--cutout-pad-x", `${(0.08 + rng() * 0.18).toFixed(3)}em`);
-      letter.style.setProperty("--cutout-pad-y", `${(0.08 + rng() * 0.16).toFixed(3)}em`);
-      letter.style.setProperty("--cutout-squash", (0.84 + rng() * 0.3).toFixed(3));
-      letter.style.setProperty("--cutout-gap", `${(rng() * 0.07 - 0.015).toFixed(3)}em`);
-      letter.style.setProperty("--cutout-bg", ink.bg);
-      letter.style.setProperty("--cutout-fg", ink.fg);
-      letter.style.setProperty("--cutout-ring", ink.ring);
-      wordEl.append(letter);
-      i += 1;
-    });
-    nodes.push(wordEl);
-    if (index < words.length - 1) {
-      nodes.push(document.createTextNode(" "));
-    }
-  });
-  el.replaceChildren(...nodes);
+  el.classList.remove("cutout-title");
+  el.textContent = String(text || "").trim();
 }
 
 function renderHero() {
@@ -117,7 +29,7 @@ function renderHero() {
   const visualEl = document.querySelector("[data-hero-visual]");
   const placeholderEl = document.querySelector("[data-hero-placeholder]");
 
-  if (titleEl) renderCutoutTitle(titleEl, hero.title);
+  if (titleEl) renderStreetTitle(titleEl, hero.title);
   if (taglineEl) taglineEl.textContent = hero.tagline;
 
   if (promoEl) {
@@ -467,7 +379,7 @@ function renderMusic() {
   const showMoreEl = document.querySelector("[data-music-show-more]");
   const viewAllEl = document.querySelector("[data-music-view-all]");
 
-  if (titleEl) renderCutoutTitle(titleEl, music.sectionTitle);
+  if (titleEl) renderStreetTitle(titleEl, music.sectionTitle);
   if (featuredEl && music.featured) {
     featuredEl.replaceChildren(createTrackCard(music.featured, true));
   }
@@ -816,7 +728,7 @@ function renderVideos() {
   const showMoreEl = document.querySelector("[data-videos-show-more]");
   const viewAllEl = document.querySelector("[data-videos-view-all]");
 
-  if (titleEl) renderCutoutTitle(titleEl, videos.sectionTitle);
+  if (titleEl) renderStreetTitle(titleEl, videos.sectionTitle);
   if (featuredEl && videos.featured) {
     featuredEl.replaceChildren(createVideoCard(videos.featured, true));
   }
@@ -1052,7 +964,7 @@ function renderGallery() {
   const zoomCloseBtn = document.querySelector("[data-gallery-zoom-close]");
 
   if (eyebrowEl) eyebrowEl.textContent = gallery.eyebrow;
-  if (titleEl) renderCutoutTitle(titleEl, gallery.sectionTitle);
+  if (titleEl) renderStreetTitle(titleEl, gallery.sectionTitle);
   if (overlayTitle) overlayTitle.textContent = gallery.overlayTitle || "All photos";
   if (prevBtn) prevBtn.setAttribute("aria-label", gallery.prevLabel || "Previous photos");
   if (nextBtn) nextBtn.setAttribute("aria-label", gallery.nextLabel || "Next photos");
@@ -1378,7 +1290,7 @@ function renderUpdates() {
   const gridEl = document.querySelector("[data-updates-grid]");
 
   if (eyebrowEl) eyebrowEl.textContent = updates.eyebrow;
-  if (titleEl) renderCutoutTitle(titleEl, updates.sectionTitle);
+  if (titleEl) renderStreetTitle(titleEl, updates.sectionTitle);
   if (gridEl) {
     gridEl.replaceChildren(...items.slice(0, 3).map(createUpdateCard));
     gridEl.dataset.count = String(Math.min(items.length, 3));
@@ -1543,7 +1455,7 @@ function renderMailingList() {
   const honeypotEl = document.querySelector("[data-mailing-honeypot]");
 
   if (eyebrowEl) eyebrowEl.textContent = mailing.eyebrow;
-  if (titleEl) renderCutoutTitle(titleEl, mailing.title);
+  if (titleEl) renderStreetTitle(titleEl, mailing.title);
   if (textEl) textEl.textContent = mailing.text;
   if (labelEl) labelEl.textContent = mailing.emailLabel;
   if (buttonEl) buttonEl.textContent = mailing.buttonLabel;
@@ -1643,7 +1555,7 @@ function renderContact() {
     if (el && value) el.textContent = value;
   });
 
-  renderCutoutTitle(document.querySelector("[data-contact-title]"), contact.title);
+  renderStreetTitle(document.querySelector("[data-contact-title]"), contact.title);
 
   const introEl = document.querySelector("[data-contact-text]");
   if (introEl) {

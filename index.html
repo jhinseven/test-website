@@ -23,9 +23,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Fonts for the current look. If you swap these, also update
-         --font-display, --font-script, --font-cutout, and --font-body in css/theme.css -->
+         --font-display, --font-script, and --font-body in css/theme.css -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400;1,700&family=Lilita+One&family=Outfit:wght@300;400;500;600&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Outfit:wght@300;400;500;600&display=swap"
       rel="stylesheet"
     />
     <!-- Look / colors / titles: css/theme.css -->
@@ -105,29 +105,52 @@
       <section class="hero" id="top" aria-label="Introduction">
         <div class="hero__inner">
           <div class="hero__copy">
+            <span class="street-dots" aria-hidden="true"></span>
+            <svg class="street-chevrons" viewBox="0 0 44 112" aria-hidden="true" focusable="false">
+              <path fill="currentColor" d="M2 36 L22 4 L42 36 L30 36 L22 22 L14 36 Z" />
+              <path fill="currentColor" d="M2 74 L22 42 L42 74 L30 74 L22 60 L14 74 Z" />
+              <path fill="currentColor" d="M2 112 L22 80 L42 112 L30 112 L22 98 L14 112 Z" />
+            </svg>
             <p class="hero__eyebrow">Official site</p>
             <h1 class="hero__title" data-hero-title>Nini Uppuluri</h1>
+            <img class="hero__wordmark" src="./public/images/nini-wordmark.png" alt="" />
             <p class="hero__tagline" data-hero-tagline>POP ARTIST - SINGER - SONGWRITER</p>
             <div class="hero__actions">
               <a class="btn btn--primary" data-hero-primary href="#music">Listen Now</a>
               <a class="btn btn--ghost" data-hero-secondary href="#videos">Watch</a>
             </div>
+            <span class="street-slash" aria-hidden="true"><span class="street-slash__block"></span><span class="street-slash__bars"></span></span>
           </div>
           <div class="hero__media">
-            <div class="hero__visual">
+            <p class="hero__xxx" aria-hidden="true">×××</p>
+            <div class="hero__frame">
+              <span class="street-mark street-mark--square" aria-hidden="true"></span>
+              <div class="hero__visual">
               <img class="hero__image" data-hero-visual alt="" hidden />
               <span class="hero__visual-sparkle hero__visual-sparkle--1" aria-hidden="true"></span>
               <span class="hero__visual-sparkle hero__visual-sparkle--2" aria-hidden="true"></span>
               <span class="hero__visual-sparkle hero__visual-sparkle--3" aria-hidden="true"></span>
               <span class="hero__visual-sparkle hero__visual-sparkle--4" aria-hidden="true"></span>
+              </div>
             </div>
+            <span class="hero__bar" aria-hidden="true"></span>
             <a class="hero__promo" data-hero-promo hidden>
               <span class="hero__promo-sparkle hero__promo-sparkle--1" aria-hidden="true"></span>
               <span class="hero__promo-sparkle hero__promo-sparkle--2" aria-hidden="true"></span>
               <span class="hero__promo-sparkle hero__promo-sparkle--3" aria-hidden="true"></span>
               <span class="hero__promo-sparkle hero__promo-sparkle--4" aria-hidden="true"></span>
               <span class="hero__promo-sparkle hero__promo-sparkle--5" aria-hidden="true"></span>
-              <span class="hero__promo-label" data-hero-promo-label>Pre-save now!</span>
+              <span class="hero__promo-row">
+                <svg class="promo-chevrons" viewBox="0 0 58 36" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M0 3 L16 18 L0 33 L13 33 L29 18 L13 3 Z" />
+                  <path fill="currentColor" d="M26 3 L42 18 L26 33 L39 33 L55 18 L39 3 Z" />
+                </svg>
+                <span class="hero__promo-label" data-hero-promo-label>Click Here to Listen!</span>
+                <svg class="promo-chevrons promo-chevrons--back" viewBox="0 0 58 36" aria-hidden="true" focusable="false">
+                  <path fill="currentColor" d="M0 3 L16 18 L0 33 L13 33 L29 18 L13 3 Z" />
+                  <path fill="currentColor" d="M26 3 L42 18 L26 33 L39 33 L55 18 L39 3 Z" />
+                </svg>
+              </span>
             </a>
           </div>
         </div>
@@ -150,13 +173,41 @@
         </div>
       </section>
 
+      <!-- ===== MAILING LIST =====
+           Wording and the Mailchimp form URL come from js/content.js.
+           Submitting posts straight to Mailchimp; no keys live in this code. -->
+      <section id="mailing-list" class="section mailing" aria-labelledby="mailing-heading">
+        <div class="section__inner mailing__inner">
+          <p class="section__eyebrow" data-mailing-eyebrow>Newsletter</p>
+          <h2 class="section__title" id="mailing-heading" data-mailing-title>Mailing List</h2>
+          <p class="mailing__text" data-mailing-text></p>
+
+          <form class="mailing__form" data-mailing-form novalidate>
+            <label class="mailing__label" for="mailing-email" data-mailing-label>Email address</label>
+            <div class="mailing__row">
+              <input
+                class="mailing__input"
+                id="mailing-email"
+                type="email"
+                name="EMAIL"
+                autocomplete="email"
+                required
+                aria-describedby="mailing-note"
+              />
+              <button class="btn btn--primary" type="submit" data-mailing-button>Subscribe</button>
+            </div>
+            <!-- Mailchimp spam trap. Real people never see or fill this. -->
+            <div class="mailing__hp" aria-hidden="true">
+              <input type="text" tabindex="-1" value="" data-mailing-honeypot />
+            </div>
+            <p class="mailing__note" id="mailing-note" data-mailing-note role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
       <!-- ===== MUSIC =====
            Song titles, artwork, and Spotify URLs come from js/content.js -->
       <section id="music" class="section music" aria-labelledby="music-heading">
-        <div class="section-stickers" aria-hidden="true">
-          <img class="section-sticker section-sticker--a" src="public/images/stickers/vinyl.png" alt="">
-          <img class="section-sticker section-sticker--b" src="public/images/stickers/headphones.png" alt="">
-        </div>
         <div class="section__inner">
           <div class="section__header">
             <div>
@@ -179,10 +230,6 @@
       <!-- ===== VIDEO =====
            Titles and YouTube URLs come from js/content.js -->
       <section id="videos" class="section videos" aria-labelledby="videos-heading">
-        <div class="section-stickers" aria-hidden="true">
-          <img class="section-sticker section-sticker--a" src="public/images/stickers/vhs.png" alt="">
-          <img class="section-sticker section-sticker--b" src="public/images/stickers/remote.png" alt="">
-        </div>
         <div class="section__inner">
           <div class="section__header">
             <div>
@@ -212,10 +259,6 @@
       <!-- ===== LATEST UPDATES =====
            Announcement cards come from js/content.js (max 3) -->
       <section id="updates" class="section updates" aria-labelledby="updates-heading" hidden>
-        <div class="section-stickers" aria-hidden="true">
-          <img class="section-sticker section-sticker--a" src="public/images/stickers/radio.png" alt="">
-          <img class="section-sticker section-sticker--b" src="public/images/stickers/watch.png" alt="">
-        </div>
         <div class="section__inner">
           <div class="section__header">
             <div>
@@ -230,10 +273,6 @@
       <!-- ===== GALLERY =====
            Photos come from js/content.js. Mobile shows 1, desktop shows 3. -->
       <section id="gallery" class="section gallery" aria-labelledby="gallery-heading" hidden>
-        <div class="section-stickers" aria-hidden="true">
-          <img class="section-sticker section-sticker--a" src="public/images/stickers/camera.png" alt="">
-          <img class="section-sticker section-sticker--b" src="public/images/stickers/film.png" alt="">
-        </div>
         <div class="section__inner">
           <div class="section__header">
             <div>
@@ -261,10 +300,6 @@
            Wording and the form service URL come from js/content.js.
            Messages are sent to that service; nothing is stored on this site. -->
       <section id="contact" class="section contact" aria-labelledby="contact-heading">
-        <div class="section-stickers" aria-hidden="true">
-          <img class="section-sticker section-sticker--a" src="public/images/stickers/phone.png" alt="">
-          <span class="section-sticker section-sticker--b section-sticker--glyph"></span>
-        </div>
         <div class="section__inner contact__inner">
           <p class="section__eyebrow" data-contact-eyebrow>Business Enquiries</p>
           <h2 class="section__title" id="contact-heading" data-contact-title>Contact</h2>
@@ -301,41 +336,6 @@
         </div>
       </section>
 
-      <!-- ===== MAILING LIST =====
-           Wording and the Mailchimp form URL come from js/content.js.
-           Submitting posts straight to Mailchimp; no keys live in this code. -->
-      <section id="mailing-list" class="section mailing" aria-labelledby="mailing-heading">
-        <div class="section-stickers" aria-hidden="true">
-          <img class="section-sticker section-sticker--a" src="public/images/stickers/mail.svg" alt="">
-          <span class="section-sticker section-sticker--b section-sticker--glyph"></span>
-        </div>
-        <div class="section__inner mailing__inner">
-          <p class="section__eyebrow" data-mailing-eyebrow>Newsletter</p>
-          <h2 class="section__title" id="mailing-heading" data-mailing-title>Mailing List</h2>
-          <p class="mailing__text" data-mailing-text></p>
-
-          <form class="mailing__form" data-mailing-form novalidate>
-            <label class="mailing__label" for="mailing-email" data-mailing-label>Email address</label>
-            <div class="mailing__row">
-              <input
-                class="mailing__input"
-                id="mailing-email"
-                type="email"
-                name="EMAIL"
-                autocomplete="email"
-                required
-                aria-describedby="mailing-note"
-              />
-              <button class="btn btn--primary" type="submit" data-mailing-button>Subscribe</button>
-            </div>
-            <!-- Mailchimp spam trap. Real people never see or fill this. -->
-            <div class="mailing__hp" aria-hidden="true">
-              <input type="text" tabindex="-1" value="" data-mailing-honeypot />
-            </div>
-            <p class="mailing__note" id="mailing-note" data-mailing-note role="status" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
     </main>
 
     <dialog class="announce" data-announce aria-labelledby="announce-title">

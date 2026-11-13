@@ -4,76 +4,76 @@
 
    Typical updates:
    1. Page colors  -> LIGHT / DARK sections below
-   2. Pink accent  -> --pink (one color for buttons, titles, headers)
-   3. Circle glows -> --page-glow in LIGHT / DARK
-   4. Title look   -> cutout letters (hero + section titles) / TITLE LOOK (About star)
+   2. Magenta accent -> --pink (buttons, links, headings)
+   3. Page wash     -> --page-glow in LIGHT / DARK
+   4. Titles        -> --font-display. Body stays --font-body.
 */
 
 :root {
-  --pink: #d089a0;
+  --pink: #f21878;
   --pink-heading: var(--pink);
-  --pink-soft: color-mix(in srgb, var(--pink) 16%, transparent);
-  --black: #141413;
-  --white: #eeebe6;
-  --art-burgundy: #5c2d3a;
-  --art-red: #7a3344;
-  --font-display: "Lilita One", "Outfit", system-ui, sans-serif;
-  --font-script: "Pacifico", "Lilita One", cursive;
-  --font-cutout: "Playfair Display", "Times New Roman", Times, serif;
+  --pink-soft: color-mix(in srgb, var(--pink) 18%, transparent);
+  --black: #141216;
+  --white: #f4efe6;
+  --art-burgundy: #6a1238;
+  --art-red: #c01058;
+  --font-display: "Montserrat", "Outfit", system-ui, sans-serif;
+  --font-script: "Montserrat", "Outfit", system-ui, sans-serif;
   --font-body: "Outfit", system-ui, sans-serif;
   --scroll-thumb: #8a8680;
   --scroll-thumb-hover: #6e6b64;
 
-  /* Title look: small pink star beside the About eyebrow. */
+  /* Small star beside the About eyebrow. */
   --title-star-size: 1.05rem;
   --title-star-size-mobile: 0.95rem;
   --title-star-rotate: 8deg;
   --title-star-color: var(--pink);
+
+  /* Hero and About keep a clearer shift. Music, video, gallery, and Shorts sit closer. */
+  --frame-x: 12px;
+  --frame-y: 12px;
+  --frame-x-tight: 6px;
+  --frame-y-tight: 6px;
 }
 
 /* ===== LIGHT =====
-   Near white, with soft circle glows pinned to the viewport
-   (the same “imaginary orbs” idea as the old black-and-pink site).
+   Day poster: white field, black type, magenta frames.
 */
 html[data-theme="light"] {
-  --bg: #fcfbf9;
+  --bg: #f3f3f1;
   --bg-elevated: #ffffff;
-  --text: #1a1917;
-  --text-muted: rgba(26, 25, 23, 0.62);
-  --border: rgba(40, 38, 34, 0.14);
+  --text: #121212;
+  --text-muted: rgba(18, 18, 18, 0.68);
+  --border: rgba(18, 18, 18, 0.16);
   --cta-bg: var(--pink);
-  --cta-text: var(--black);
-  --cta-ghost-border: rgba(40, 38, 34, 0.28);
-  --wash: rgba(70, 68, 62, 0.06);
-  --wash-strong: rgba(70, 68, 62, 0.1);
-  --page-glow:
-    radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--pink) 22%, transparent), transparent 36%),
-    radial-gradient(circle at 8% 86%, color-mix(in srgb, var(--pink) 16%, transparent), transparent 40%),
-    radial-gradient(circle at 96% 78%, rgba(80, 76, 70, 0.08), transparent 34%);
-  --hero-visual:
-    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--pink) 18%, transparent), transparent 46%),
-    linear-gradient(160deg, #fff, #faf8f6 60%, #f0eeea);
+  --cta-text: #111111;
+  --cta-ghost-border: rgba(18, 18, 18, 0.42);
+  --wash: rgba(18, 18, 18, 0.04);
+  --wash-strong: rgba(242, 24, 120, 0.12);
+  --page-glow: none;
+  --street-grid: rgba(18, 18, 18, 0.11);
+  --hero-visual: #1a1218;
+  --frame: var(--pink);
 }
 
 /* ===== DARK =====
-   Charcoal + a little burgundy, with the same soft circle glows.
+   Night poster: black field, white type, same magenta frames.
 */
 html[data-theme="dark"] {
-  --bg: #171716;
-  --bg-elevated: #232321;
-  --text: var(--white);
-  --text-muted: rgba(238, 235, 230, 0.68);
-  --border: rgba(196, 192, 184, 0.16);
+  --bg: #070708;
+  --bg-elevated: #141416;
+  --text: #f6f1ea;
+  --text-muted: rgba(246, 241, 234, 0.7);
+  --border: rgba(246, 241, 234, 0.16);
   --cta-bg: var(--pink);
-  --cta-text: var(--black);
-  --cta-ghost-border: rgba(196, 192, 184, 0.34);
-  --wash: rgba(72, 70, 64, 0.22);
-  --wash-strong: color-mix(in srgb, var(--art-burgundy) 22%, transparent);
+  --cta-text: #111111;
+  --cta-ghost-border: rgba(246, 241, 234, 0.38);
+  --wash: rgba(242, 24, 120, 0.08);
+  --wash-strong: color-mix(in srgb, var(--art-burgundy) 42%, transparent);
   --page-glow:
-    radial-gradient(circle at 88% 4%, color-mix(in srgb, var(--art-burgundy) 34%, transparent), transparent 36%),
-    radial-gradient(circle at 8% 86%, color-mix(in srgb, var(--pink) 18%, transparent), transparent 40%),
-    radial-gradient(circle at 96% 78%, rgba(72, 70, 64, 0.28), transparent 34%);
-  --hero-visual:
-    radial-gradient(circle at 30% 20%, rgba(92, 45, 58, 0.38), transparent 46%),
-    linear-gradient(160deg, #2a2a28, #161615 55%, #3a2428);
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--pink) 22%, transparent), transparent 30%),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--art-burgundy) 36%, transparent), transparent 34%);
+  --street-grid: rgba(246, 241, 234, 0.12);
+  --hero-visual: #111111;
+  --frame: var(--pink);
 }
