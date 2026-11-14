@@ -153,12 +153,18 @@ export const siteContent = {
     showLessLabel: "Show less",
     viewAllHref: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw",
     featured: {
+      title: "Receipts",
+      caption: "Visualizer / music video",
+      thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
+      videoUrl: "https://youtu.be/JmMHbccwM2c",
+    },
+    items: [
+      {
       title: "BELIEVE",
       caption: "Visualizer / music video",
       thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
       videoUrl: "https://youtu.be/OlZKXgMkmkg?list=RDOlZKXgMkmkg&t=35",
-    },
-    items: [
+      },
       {
         title: "Pretty Wings",
         caption: "Visualizer / music video",
