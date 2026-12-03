@@ -225,10 +225,10 @@ export const siteContent = {
     viewAllLabel: "Watch more Shorts",
     viewAllHref: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw/shorts",
     items: [
-      "https://youtube.com/shorts/xzX-U25D-Yc?si=ox7LSPim9Tfbm6lG",
-      "https://youtube.com/shorts/ev0P5-u10RM",
-      "https://youtube.com/shorts/7ZU7VcbGy6M",
-      "https://youtube.com/shorts/ZwE50vypp1s",
+      "https://youtube.com/shorts/JFeJLcCqEKA",
+      "https://youtube.com/shorts/U3DFTFpwLuk",
+      "https://youtube.com/shorts/7vrfj4Xcj98",
+      "https://youtube.com/shorts/5wbXMTcv1-8",
     ],
   },
 
