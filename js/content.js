@@ -27,17 +27,18 @@ export const siteContent = {
     // ===== EDIT THIS: HERO TITLE & TAGLINE =====
     title: "Nini\nUppuluri",
     tagline: "SINGER · SONGWRITER · POP ARTIST",
-    // ===== EDIT THIS: HERO PROMO LINE =====
-    // Shown under the tagline. Change the label and href when the featured
-    // song changes. Leave the href as a placeholder to hide the line.
+    // ===== EDIT THIS: PRE-ADD LINKS =====
+    // Shown under the cover. Paste the iTunes and Apple Music links below.
+    // Leave a link as the placeholder to keep that icon from opening a page.
     promo: {
-      label: "Click Here to Listen!",
-      href: "https://open.spotify.com/track/5pTY0qsWGGqnAz2skkk8kQ?si=de257f8dedf14652",
+      label: "Pre-add now",
+      itunes: "https://geo.music.apple.com/us/album/_/6848732744?app=itunes&at=1000lHKX&ct=linktree_http&i=6848732745&itscg=30200&itsct=lt_m&ls=1&mt=1",
+      appleMusic: "https://geo.music.apple.com/us/album/_/6848732744?app=music&at=1000lHKX&ct=linktree_http&i=6848732745&itscg=30200&itsct=lt_m&ls=1&mt=1",
     },
     // ===== EDIT THIS: NINI HERO IMAGE =====
     // Replace the placeholder below with the final image path, e.g. "/public/images/nini-hero.jpg"
-    image: "public/images/nini-hero.jpg",
-    imageAlt: "Nini Uppuluri",
+    image: "public/images/still-go-cover.jpg",
+    imageAlt: "Still Go — Nini Uppuluri",
     primaryCta: {
       label: "Listen Now",
       href: "#music",
@@ -54,10 +55,10 @@ export const siteContent = {
     eyebrow: "About",
     title: "Hey, I'm Nini",
     preview: [
-      "I'm a 15-year-old pop artist finishing 12th grade, writing songs inspired by my life and the people around me. My love for music really grew during the 2021 lockdown, when my parents heard me singing Taylor Swift's \"Blank Space\" and encouraged me to keep going. Since then, I've been writing, singing, and releasing my own music. ✨️",
+      "I'm a 15-year-old pop artist graduated from 12th grade, writing songs inspired by my life and the people around me. My love for music really grew during the 2021 lockdown, when my parents heard me singing Taylor Swift's \"Blank Space\" and encouraged me to keep going. Since then, I've been writing, singing, and releasing my own music. ✨️",
     ],
     paragraphs: [
-      "I'm a 15-year-old pop artist finishing up 12th grade. I write songs inspired by my own experiences and stories from the people around me.",
+      "I'm a 15-year-old pop artist graduated from 12th grade. I write songs inspired by my own experiences and stories from the people around me.",
       "I've been humming songs since I was 2, but my love for music really grew during the 2021 lockdown. It started when my parents heard me singing Taylor Swift's \"Blank Space\" and encouraged me to keep going—which I was really excited about! From there, I sang karaoke to artists like Taylor Swift, Olivia Rodrigo, Katy Perry, Billy Joel, and Sammy Davis Jr.",
       "Eventually, I started writing my own songs too. My first song, \"Lil Brother,\" was inspired by my sweet and caring little brother, and I also have a sweet little sister who means so much to me. 😊",
       "Since then, I've kept writing, singing, and releasing music. I'm so grateful to God, my family, friends, my team, and everyone supporting me along the way. ✨️",
@@ -147,6 +148,8 @@ export const siteContent = {
   // Paste a normal YouTube watch URL or an embed URL.
   // Example: "https://www.youtube.com/watch?v=REPLACE_WITH_VIDEO_ID"
   videos: {
+    // The video above the hero. Set to true to show it again.
+    showOpener: false,
     sectionTitle: "Videos",
     viewAllLabel: "View All Videos",
     showMoreLabel: "Show more videos",
@@ -154,62 +157,89 @@ export const siteContent = {
     viewAllHref: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw",
     featured: {
       title: "Receipts",
-      caption: "Visualizer / music video",
+      caption: "Official music video",
       thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
-      videoUrl: "https://youtu.be/JmMHbccwM2c",
+      videoUrl: "https://www.youtube.com/watch?v=JmMHbccwM2c",
+    },
+    // ===== EDIT THIS: EARLY VIDEOS =====
+    // Shown under Videos, above Shorts. Change the label, titles, and links here.
+    early: {
+      title: "Early days",
+      items: [
+        {
+          title: "ME! - Cover",
+          caption: "Cover",
+          thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
+          videoUrl: "https://www.youtube.com/watch?v=ZFEuTi6P7zA",
+        },
+        {
+          title: "Lil Brother - BTS",
+          caption: "Behind the scenes",
+          thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
+          videoUrl: "https://www.youtube.com/watch?v=hMwsrJG0NMQ",
+        },
+      ],
     },
     items: [
       {
-      title: "BELIEVE",
-      caption: "Visualizer / music video",
-      thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
-      videoUrl: "https://youtu.be/OlZKXgMkmkg?list=RDOlZKXgMkmkg&t=35",
+        title: "Still Go",
+        caption: "Official music video",
+        thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
+        videoUrl: "https://youtu.be/ztMwuX9RJa8",
+        // Not released yet. Set hidden to false to show this video again.
+        hidden: true,
+      },
+      {
+        title: "BELIEVE",
+        caption: "Official music video",
+        thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
+        videoUrl: "https://youtu.be/OlZKXgMkmkg?list=RDOlZKXgMkmkg&t=35",
       },
       {
         title: "Pretty Wings",
-        caption: "Visualizer / music video",
+        caption: "Official music video",
         thumbnail: "[REPLACE_WITH_VIDEO_1_THUMBNAIL]",
         videoUrl: "https://youtu.be/NkEAQphst-8",
       },
       {
         title: "We Own The Now",
-        caption: "Visualizer / music video",
+        caption: "Official music video",
         thumbnail: "[REPLACE_WITH_VIDEO_1_THUMBNAIL]",
         videoUrl: "https://youtu.be/ZP1JqQbBE6A?si=TaWHRgxFxIcrLQ0_",
       },
       {
         title: "Cold Shoulder",
-        caption: "Visualizer / music video",
+        caption: "Official music video",
         thumbnail: "[REPLACE_WITH_VIDEO_2_THUMBNAIL]",
         videoUrl: "https://youtu.be/1M5imeOmP1k?si=tHbuukg8Jk2jAgJl",
       },
       {
         title: "My First Song Ever - Lil Brother",
-        caption: "Visualizer / music video",
+        caption: "Original song",
         thumbnail: "public/images/LilBrother-tn.png",
         videoUrl: "https://youtu.be/RQqht7-ibeU",
       },
       {
         title: "FIRE",
-        caption: "Visualizer / music video",
+        caption: "Lyrical video",
         thumbnail: "[REPLACE_WITH_VIDEO_3_THUMBNAIL]",
         videoUrl: "https://youtu.be/WVzt8ixlOKQ?si=cunh934RMNqpk_P8",
       },
       {
         title: "All That I Wanna Be",
-        caption: "Visualizer / music video",
+        caption: "Lyrical video",
         thumbnail: "[REPLACE_WITH_VIDEO_4_THUMBNAIL]",
         videoUrl: "https://youtu.be/mCQAPQ4ctuI?si=5Kq2r_-xP7U5Kd3v",
       },
       {
         title: "Shame",
-        caption: "Visualizer / music video",
+        caption: "Lyrical video",
         thumbnail: "[REPLACE_WITH_VIDEO_5_THUMBNAIL]",
         videoUrl: "https://youtu.be/GJsROw--osA?si=6HcVG3mtMzef9ZVV",
       },
       {
         title: "If You Only Knew Me",
-        caption: "Visualizer / music video",
+        caption: "Official music video",
         thumbnail: "[REPLACE_WITH_VIDEO_6_THUMBNAIL]",
         videoUrl: "https://youtu.be/bY1rV_ViHiQ?si=Mo4WUwSbWSmS5_NB",
       },
@@ -225,10 +255,10 @@ export const siteContent = {
     viewAllLabel: "Watch more Shorts",
     viewAllHref: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw/shorts",
     items: [
-      "https://youtube.com/shorts/JFeJLcCqEKA",
+      "https://youtube.com/shorts/CjnJOz9v1K0",
       "https://youtube.com/shorts/U3DFTFpwLuk",
-      "https://youtube.com/shorts/7vrfj4Xcj98",
-      "https://youtube.com/shorts/5wbXMTcv1-8",
+      "https://youtube.com/shorts/iCVB6e54paw",
+      "https://youtube.com/shorts/WkPDtXOHCXY",
     ],
   },
 
@@ -246,7 +276,14 @@ export const siteContent = {
     items: [
       // Real photos. Keep the original files — the page shows small
       // tiles in the grid and the full picture only when zoomed.
-      { src: "public/images/gallery1.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery21.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery22.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery23.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery24.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery17.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery18.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery19.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery20.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery2.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery8.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery5.jpg", alt: "Nini Uppuluri" },

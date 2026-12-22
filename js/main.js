@@ -34,24 +34,16 @@ function renderHero() {
 
   if (promoEl) {
     const promo = hero.promo || {};
-    const hasPromo = promo.label && !isPlaceholder(promo.href);
+    const hasPromo = Boolean(promo.label);
     promoEl.hidden = !hasPromo;
     if (hasPromo) {
       const labelEl = promoEl.querySelector("[data-hero-promo-label]");
       if (labelEl) {
         labelEl.textContent = promo.label;
         labelEl.setAttribute("data-hero-promo-label", promo.label);
-      } else {
-        promoEl.textContent = promo.label;
       }
-      promoEl.setAttribute("href", promo.href);
-      if (/^https?:\/\//i.test(promo.href)) {
-        promoEl.target = "_blank";
-        promoEl.rel = "noopener noreferrer";
-      } else {
-        promoEl.removeAttribute("target");
-        promoEl.removeAttribute("rel");
-      }
+      setPromoLink(promoEl.querySelector("[data-hero-promo-itunes]"), promo.itunes, "iTunes");
+      setPromoLink(promoEl.querySelector("[data-hero-promo-apple]"), promo.appleMusic, "Apple Music");
     }
   }
 
@@ -216,6 +208,23 @@ function toSpotifyUri(url) {
 
 function isPlaceholder(value) {
   return !value || String(value).includes("REPLACE_WITH");
+}
+
+function setPromoLink(link, url, label) {
+  if (!link) return;
+  link.setAttribute("aria-label", label);
+  link.title = label;
+  if (isPlaceholder(url) || !/^https?:\/\//i.test(url)) {
+    link.removeAttribute("href");
+    link.removeAttribute("target");
+    link.removeAttribute("rel");
+    link.setAttribute("aria-disabled", "true");
+    return;
+  }
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  link.removeAttribute("aria-disabled");
 }
 
 const spotifyControllers = new Set();
@@ -719,7 +728,7 @@ function renderOpener() {
   const host = document.querySelector("[data-opener-video]");
   const featured = siteContent.videos && siteContent.videos.featured;
   const section = host && host.closest(".opener");
-  if (!host || !featured || isPlaceholder(featured.videoUrl)) {
+  if (!host || !featured || isPlaceholder(featured.videoUrl) || siteContent.videos.showOpener === false) {
     if (section) section.hidden = true;
     return;
   }
@@ -754,7 +763,7 @@ function renderVideos() {
   }
 
   const items = (videos.items || []).filter(
-    (video) => !isPlaceholder(video.videoUrl)
+    (video) => video && !video.hidden && !isPlaceholder(video.videoUrl)
   );
   const preview = items.slice(0, 3);
   const rest = items.slice(3);
@@ -789,6 +798,27 @@ function renderVideos() {
       viewAllEl.hidden = true;
     }
   }
+
+  renderEarlyVideos(videos.early);
+}
+
+function renderEarlyVideos(early) {
+  const wrap = document.querySelector("[data-videos-early]");
+  const titleEl = document.querySelector("[data-videos-early-title]");
+  const gridEl = document.querySelector("[data-videos-early-grid]");
+  if (!wrap || !gridEl) return;
+
+  const items = ((early && early.items) || []).filter(
+    (video) => video && !video.hidden && !isPlaceholder(video.videoUrl)
+  );
+  if (!early || items.length === 0) {
+    wrap.hidden = true;
+    return;
+  }
+
+  if (titleEl) titleEl.textContent = early.title || "Early days";
+  gridEl.replaceChildren(...items.map((video) => createVideoCard(video)));
+  wrap.hidden = false;
 }
 
 function normalizeShort(item) {
@@ -1852,9 +1882,78 @@ function initAnnounce() {
   });
 }
 
+function initReveal() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const items = [...document.querySelectorAll(".opener, .hero, .section:not([hidden])")];
+  if (!items.length) return;
+
+  items.forEach((el) => el.classList.add("reveal"));
+
+  const revealIfVisible = (el) => {
+    if (el.classList.contains("is-inview")) return;
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.94 && rect.bottom > 24) {
+      el.classList.add("is-inview");
+    }
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-inview");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -6% 0px" }
+    );
+    items.forEach((el) => observer.observe(el));
+  }
+
+  const revealVisibleItems = () => items.forEach(revealIfVisible);
+  revealVisibleItems();
+  window.addEventListener("scroll", revealVisibleItems, { passive: true });
+}
+
+function driftOffset(min, max) {
+  const angle = Math.random() * Math.PI * 2;
+  const distance = min + Math.random() * (max - min);
+  return {
+    x: Math.round(Math.cos(angle) * distance),
+    y: Math.round(Math.sin(angle) * distance),
+  };
+}
+
+function initFloatHearts() {
+  const layer = document.querySelector("[data-float-hearts]");
+  if (!layer) return;
+
+  layer.querySelectorAll(".float-heart").forEach((heart) => {
+    const onEdge = Math.random() < 0.72;
+    const left = onEdge
+      ? (Math.random() < 0.5 ? 2 + Math.random() * 11 : 84 + Math.random() * 11)
+      : 16 + Math.random() * 62;
+    heart.style.left = `${left}%`;
+    heart.style.top = `${7 + Math.random() * 80}%`;
+    heart.style.setProperty("--rot", `${Math.round(Math.random() * 28 - 14)}deg`);
+    const first = driftOffset(22, 34);
+    const second = driftOffset(18, 30);
+    heart.style.setProperty("--dx", `${first.x}px`);
+    heart.style.setProperty("--dy", `${first.y}px`);
+    heart.style.setProperty("--dx2", `${second.x}px`);
+    heart.style.setProperty("--dy2", `${second.y}px`);
+    heart.style.setProperty("--spin", `${Math.round(Math.random() * 14 - 7)}deg`);
+    heart.style.animationDuration = `${9 + Math.random() * 4}s`;
+    heart.style.animationDelay = `${-Math.random() * 8}s`;
+  });
+}
+
 initTheme();
 initNav();
 initClickSparkles();
+initFloatHearts();
 renderOpener();
 renderHero();
 initAnnounce();
@@ -1869,3 +1968,4 @@ initSocialRail();
 renderMailingList();
 renderContact();
 renderFooter();
+initReveal();

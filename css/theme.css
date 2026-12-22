@@ -10,15 +10,18 @@
 */
 
 :root {
-  --pink: #f21878;
+  --pink: #42649a;
   --pink-heading: var(--pink);
   --pink-soft: color-mix(in srgb, var(--pink) 18%, transparent);
-  --black: #141216;
-  --white: #f4efe6;
-  --art-burgundy: #6a1238;
-  --art-red: #c01058;
-  --font-display: "Montserrat", "Outfit", system-ui, sans-serif;
-  --font-script: "Montserrat", "Outfit", system-ui, sans-serif;
+  --black: #2a2430;
+  --white: #fff5e5;
+  --art-burgundy: #c9899c;
+  --art-red: #eab66f;
+  --still-pink: #f2b8cc;
+  --still-ivory: #fff5e5;
+  --still-amber: #eab66f;
+  --font-display: "Libre Baskerville", "Times New Roman", serif;
+  --font-script: "Libre Baskerville", "Times New Roman", serif;
   --font-body: "Outfit", system-ui, sans-serif;
   --scroll-thumb: #8a8680;
   --scroll-thumb-hover: #6e6b64;
@@ -40,19 +43,23 @@
    Day poster: white field, black type, magenta frames.
 */
 html[data-theme="light"] {
-  --bg: #f3f3f1;
-  --bg-elevated: #ffffff;
-  --text: #121212;
-  --text-muted: rgba(18, 18, 18, 0.68);
-  --border: rgba(18, 18, 18, 0.16);
-  --cta-bg: var(--pink);
-  --cta-text: #111111;
-  --cta-ghost-border: rgba(18, 18, 18, 0.42);
-  --wash: rgba(18, 18, 18, 0.04);
-  --wash-strong: rgba(242, 24, 120, 0.12);
-  --page-glow: none;
-  --street-grid: rgba(18, 18, 18, 0.11);
-  --hero-visual: #1a1218;
+  --bg: #f4eef2;
+  --bg-elevated: #fff5e5;
+  --text: #2a2430;
+  --text-muted: rgba(42, 36, 48, 0.7);
+  --border: rgba(66, 100, 154, 0.28);
+  --cta-bg: #42649a;
+  --cta-text: #fff5e5;
+  --cta-ghost-border: rgba(66, 100, 154, 0.55);
+  --wash: rgba(242, 184, 204, 0.28);
+  --wash-strong: rgba(234, 182, 111, 0.22);
+  --page-glow:
+    radial-gradient(ellipse 72% 58% at 0% 0%, color-mix(in srgb, #f2b8cc 48%, transparent), transparent 68%),
+    radial-gradient(ellipse 64% 52% at 100% 8%, color-mix(in srgb, #42649a 20%, transparent), transparent 66%),
+    radial-gradient(ellipse 58% 46% at 78% 100%, color-mix(in srgb, #f2b8cc 32%, transparent), transparent 70%),
+    linear-gradient(165deg, #fff5e5 0%, #f6e6ee 46%, #e6edf6 100%);
+  --street-grid: transparent;
+  --hero-visual: #fff5e5;
   --frame: var(--pink);
 }
 
@@ -60,20 +67,26 @@ html[data-theme="light"] {
    Night poster: black field, white type, same magenta frames.
 */
 html[data-theme="dark"] {
-  --bg: #070708;
-  --bg-elevated: #141416;
-  --text: #f6f1ea;
-  --text-muted: rgba(246, 241, 234, 0.7);
-  --border: rgba(246, 241, 234, 0.16);
-  --cta-bg: var(--pink);
-  --cta-text: #111111;
-  --cta-ghost-border: rgba(246, 241, 234, 0.38);
-  --wash: rgba(242, 24, 120, 0.08);
-  --wash-strong: color-mix(in srgb, var(--art-burgundy) 42%, transparent);
+  --bg: #2a2230;
+  --bg-elevated: #3a3040;
+  --text: #fff5e5;
+  --text-muted: rgba(255, 245, 229, 0.74);
+  --border: rgba(242, 184, 204, 0.28);
+  --cta-bg: #f2b8cc;
+  --cta-text: #2a2430;
+  --cta-ghost-border: rgba(255, 245, 229, 0.4);
+  --wash: rgba(242, 184, 204, 0.08);
+  --wash-strong: rgba(234, 182, 111, 0.16);
   --page-glow:
-    radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--pink) 22%, transparent), transparent 30%),
-    radial-gradient(circle at 0% 100%, color-mix(in srgb, var(--art-burgundy) 36%, transparent), transparent 34%);
-  --street-grid: rgba(246, 241, 234, 0.12);
-  --hero-visual: #111111;
-  --frame: var(--pink);
+    radial-gradient(circle at 100% 0%, color-mix(in srgb, #f2b8cc 28%, transparent), transparent 32%),
+    radial-gradient(circle at 0% 100%, color-mix(in srgb, #42649a 34%, transparent), transparent 36%);
+  --street-grid: transparent;
+  --hero-visual: #3a3040;
+  --frame: #f2b8cc;
+  --pink: #f2b8cc;
+  --pink-heading: #f2b8cc;
 }
+
+/* Still Go palette in use. Midnight blue stays out.
+   Twilight #42649a, baby pink #f2b8cc, ivory #fff5e5, amber #eab66f.
+*/
