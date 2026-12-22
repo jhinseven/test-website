@@ -274,12 +274,15 @@ export const siteContent = {
     prevLabel: "Previous photos",
     nextLabel: "Next photos",
     items: [
-      // Real photos. Keep the original files — the page shows small
       // tiles in the grid and the full picture only when zoomed.
       { src: "public/images/gallery21.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery22.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery23.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery24.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery25.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery26.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery27.jpg", alt: "Nini Uppuluri" },
+      { src: "public/images/gallery28.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery17.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery18.jpg", alt: "Nini Uppuluri" },
       { src: "public/images/gallery19.jpg", alt: "Nini Uppuluri" },
