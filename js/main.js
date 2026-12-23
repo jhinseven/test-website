@@ -34,16 +34,24 @@ function renderHero() {
 
   if (promoEl) {
     const promo = hero.promo || {};
-    const hasPromo = Boolean(promo.label);
+    const hasPromo = promo.label && !isPlaceholder(promo.href);
     promoEl.hidden = !hasPromo;
     if (hasPromo) {
       const labelEl = promoEl.querySelector("[data-hero-promo-label]");
       if (labelEl) {
         labelEl.textContent = promo.label;
         labelEl.setAttribute("data-hero-promo-label", promo.label);
+      } else {
+        promoEl.textContent = promo.label;
       }
-      setPromoLink(promoEl.querySelector("[data-hero-promo-itunes]"), promo.itunes, "iTunes");
-      setPromoLink(promoEl.querySelector("[data-hero-promo-apple]"), promo.appleMusic, "Apple Music");
+      promoEl.setAttribute("href", promo.href);
+      if (/^https?:\/\//i.test(promo.href)) {
+        promoEl.target = "_blank";
+        promoEl.rel = "noopener noreferrer";
+      } else {
+        promoEl.removeAttribute("target");
+        promoEl.removeAttribute("rel");
+      }
     }
   }
 
@@ -210,23 +218,6 @@ function isPlaceholder(value) {
   return !value || String(value).includes("REPLACE_WITH");
 }
 
-function setPromoLink(link, url, label) {
-  if (!link) return;
-  link.setAttribute("aria-label", label);
-  link.title = label;
-  if (isPlaceholder(url) || !/^https?:\/\//i.test(url)) {
-    link.removeAttribute("href");
-    link.removeAttribute("target");
-    link.removeAttribute("rel");
-    link.setAttribute("aria-disabled", "true");
-    return;
-  }
-  link.href = url;
-  link.target = "_blank";
-  link.rel = "noopener noreferrer";
-  link.removeAttribute("aria-disabled");
-}
-
 const spotifyControllers = new Set();
 
 function withSpotifyApi(setup) {
@@ -301,7 +292,7 @@ function attachSpotifyController(host, embedUrl, featured) {
       api.createController(target, {
         uri,
         width: "100%",
-        height: featured ? "232" : "152",
+        height: spotifyEmbedHeight(embedUrl, featured),
       }, (controller) => {
         spotifyControllers.add(controller);
         controller.addListener("playback_started", () => {
@@ -337,9 +328,19 @@ function bindCatalogMore(section, restWrap, toggle, moreLabel, lessLabel, onTogg
   });
 }
 
+function isSpotifyAlbum(url) {
+  return /\/album\//i.test(String(url || ""));
+}
+
+function spotifyEmbedHeight(url, featured) {
+  if (isSpotifyAlbum(url)) return "352";
+  return featured ? "232" : "152";
+}
+
 function createTrackCard(track, featured = false) {
   const article = document.createElement("article");
   article.className = featured ? "track track--featured" : "track";
+  if (isSpotifyAlbum(track.spotifyUrl)) article.classList.add("track--album");
 
   const media = document.createElement("div");
   media.className = "track__media";

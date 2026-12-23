@@ -557,10 +557,7 @@ html[data-theme="light"] .hero__wordmark {
 .hero__promo {
   position: relative;
   z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.55rem;
+  display: block;
   width: fit-content;
   margin: 0.85rem auto 0;
   padding: 0.15rem 0.35rem;
@@ -572,43 +569,6 @@ html[data-theme="light"] .hero__wordmark {
   text-transform: uppercase;
   text-align: center;
   animation: hero-promo-float 2.6s ease-in-out infinite;
-}
-
-.hero__promo-links {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.7rem;
-}
-
-.hero__promo-link {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.28rem;
-  min-width: 4.6rem;
-  color: var(--pink);
-  text-transform: none;
-  letter-spacing: 0.01em;
-  font-family: var(--font-body);
-  font-size: 0.82rem;
-  font-weight: 600;
-  transition: transform 0.2s ease, color 0.2s ease;
-}
-
-.hero__promo-link svg {
-  width: 3.1rem;
-  height: 3.1rem;
-}
-
-.hero__promo-link:hover,
-.hero__promo-link:focus-visible {
-  transform: translateY(-1px);
-}
-
-.hero__promo-link[aria-disabled="true"] {
-  cursor: default;
 }
 
 .hero__promo-label {
@@ -1386,6 +1346,15 @@ html[data-theme="dark"] .section__title--script {
 .track--featured .track__embed,
 .track--featured .track__media iframe {
   height: 232px;
+}
+
+.track--album .track__media {
+  min-height: 22rem;
+}
+
+.track--album .track__embed,
+.track--album .track__media iframe {
+  height: 352px;
 }
 
 .track__placeholder {

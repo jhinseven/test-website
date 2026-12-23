@@ -27,13 +27,11 @@ export const siteContent = {
     // ===== EDIT THIS: HERO TITLE & TAGLINE =====
     title: "Nini\nUppuluri",
     tagline: "SINGER · SONGWRITER · POP ARTIST",
-    // ===== EDIT THIS: PRE-ADD LINKS =====
-    // Shown under the cover. Paste the iTunes and Apple Music links below.
-    // Leave a link as the placeholder to keep that icon from opening a page.
+    // ===== EDIT THIS: LISTEN LINK =====
+    // Shown under the cover. Paste the listen link below.
     promo: {
-      label: "Pre-add now",
-      itunes: "https://geo.music.apple.com/us/album/_/6848732744?app=itunes&at=1000lHKX&ct=linktree_http&i=6848732745&itscg=30200&itsct=lt_m&ls=1&mt=1",
-      appleMusic: "https://geo.music.apple.com/us/album/_/6848732744?app=music&at=1000lHKX&ct=linktree_http&i=6848732745&itscg=30200&itsct=lt_m&ls=1&mt=1",
+      label: "Click here to listen",
+      href: "https://open.spotify.com/album/5P9wDgAri0ivRrllObZUEw?si=kM77RmLkSfq-znObe6HLDQ",
     },
     // ===== EDIT THIS: NINI HERO IMAGE =====
     // Replace the placeholder below with the final image path, e.g. "/public/images/nini-hero.jpg"
@@ -91,12 +89,18 @@ export const siteContent = {
     showLessLabel: "Show less",
     viewAllHref: "https://open.spotify.com/artist/13XNrE7VNUoipQC30YNyHA",
     featured: {
+      title: "Still Go",
+      artist: "Nini Uppuluri",
+      artwork: "public/images/nini-hero.jpg",
+      spotifyUrl: "https://open.spotify.com/album/5P9wDgAri0ivRrllObZUEw?si=kM77RmLkSfq-znObe6HLDQ",
+    },
+    tracks: [
+      {
       title: "Receipts",
       artist: "Nini Uppuluri",
       artwork: "public/images/nini-hero.jpg",
       spotifyUrl: "https://open.spotify.com/track/5pTY0qsWGGqnAz2skkk8kQ?si=de257f8dedf14652",
-    },
-    tracks: [
+      },
       {
         title: "Pretty Wings",
         artist: "Nini Uppuluri",
@@ -156,10 +160,10 @@ export const siteContent = {
     showLessLabel: "Show less",
     viewAllHref: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw",
     featured: {
-      title: "Receipts",
+      title: "Still Go",
       caption: "Official music video",
       thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
-      videoUrl: "https://www.youtube.com/watch?v=JmMHbccwM2c",
+      videoUrl: "https://youtu.be/ztMwuX9RJa8",
     },
     // ===== EDIT THIS: EARLY VIDEOS =====
     // Shown under Videos, above Shorts. Change the label, titles, and links here.
@@ -182,12 +186,10 @@ export const siteContent = {
     },
     items: [
       {
-        title: "Still Go",
+        title: "Receipts",
         caption: "Official music video",
         thumbnail: "[REPLACE_WITH_FEATURED_VIDEO_THUMBNAIL]",
-        videoUrl: "https://youtu.be/ztMwuX9RJa8",
-        // Not released yet. Set hidden to false to show this video again.
-        hidden: true,
+        videoUrl: "https://www.youtube.com/watch?v=JmMHbccwM2c",
       },
       {
         title: "BELIEVE",
