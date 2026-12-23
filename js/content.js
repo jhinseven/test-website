@@ -403,6 +403,7 @@ export const siteContent = {
 export const links = {
   discord: "https://discord.gg/ezebgj4hq",
   tiktok: "https://www.tiktok.com/@niniuppuluri",
+  instagram: "https://www.instagram.com/niniuppuluri.official",
   youtube: "https://www.youtube.com/channel/UC96TGOrWeIWxr6noks2ipzw",
   spotify: "https://open.spotify.com/artist/13XNrE7VNUoipQC30YNyHA",
   // The Shop button stays hidden until this is a real URL.
